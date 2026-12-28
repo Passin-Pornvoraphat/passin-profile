@@ -1,0 +1,27 @@
+const me = 'Passin Pornvoraphat';
+const weather = [me,'Kanoksri Sarinnapakorn','Ken-ichi Fukui','Peerapon Vateekul'];
+const clinical = [me,'Kasenee Tiankanon','Rapat Pittayanon','Natawut Nupairoj','Peerapon Vateekul','Rungsun Rerknimitr'];
+// Year, logo asset, venue, format, location or volume, title, authors, source.
+const works = [
+[2026,'Elsevier','Expert Systems with Applications','Journal article','Vol. 298 · 129607','AERO-Net: AutoEncoder-driven residual optimization network for latent bias correction of WRF-ROMS',weather,'https://doi.org/10.1016/j.eswa.2025.129607'],
+[2026,'Red','JSAI 2026','Conference paper','Takasaki, Japan · Jun 2026','A Latent-Space Deep Learning Model for Precipitation Bias Correction in WRF–ROMS',weather,'https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602260374687168'],
+[2026,'Stack','NeurIPS 2026','WiML Workshop · Poster','Sydney, Australia · Dec 2026','Where You Put the Space Matters: Boundary-Conditioned Whitespace Robustness in Thai Dense Retrieval',['Arisa Umparat',me],'https://openreview.net/forum?id=s5lFKLsQzP'],
+[2026,'NVIDIA-GTC','NVIDIA GTC 2026','Poster · P81056','San Jose, USA · Mar 2026','Neural-Based High-Resolution Weather Localization in Thailand: Downscaling and Forecasting',[me,'Kanta Malaniyom','Kiattikun Chobtham','Kanoksri Sarinnapakorn','Ken-Ichi Fukui','Peerapon Vateekul'],'https://static.rainfocus.com/nvidia/gtc26/sess/1760773272543001wauV/poster/P81056_1773822834023001D4qO.pdf'],
+[2024,'Elsevier','Knowledge-Based Systems','Journal article','Vol. 300 · 112213','Real-time gastric intestinal metaplasia segmentation using a deep neural network designed for multiple imaging modes on high-resolution images',clinical,'https://doi.org/10.1016/j.knosys.2024.112213'],
+[2024,'Elsevier','Gastrointestinal Endoscopy','Conference abstract','Vol. 99 · Supplement AB13','The performance of trainee endoscopists in diagnosing and segmenting gastric intestinal metaplasia with and without artificial intelligence guidance: A preliminary result',['Kasenee Tiankanon','Nuttanit Pungpippattrakul','Rapat Pittayanon','Nathawadee Lerttanatum','Anapat Sanpavat','Passin Pornvoraphat','Natsida Rathanaviriyachai','Pochara Somvanapanich','Thanrada Vimonsuntirungsri','Aniwat Saleepol','Chidkamon Pattarawongpaiboon','Kanya Hirunrattanaporn','Kandechpong Sritunyarat','Kanteera Sriyudthsak','Nanicha Siriwong','Thitaporn Roongrawee','Peerapon Vateekul','Rungsun Rerknimitr'],'https://doi.org/10.1016/j.gie.2024.04.659'],
+[2023,'Elsevier','Computers in Biology and Medicine','Journal article','Vol. 154 · 106582','Real-time gastric intestinal metaplasia diagnosis tailored for bias and noisy-labeled data with multiple endoscopic imaging',[...clinical.slice(0,3),'Phanukorn Sunthornwetchapong',...clinical.slice(4)],'https://doi.org/10.1016/j.compbiomed.2023.106582'],
+[2022,'Chulalongkorn','Chulalongkorn University','Master’s thesis','Computer Engineering','Real-time gastric intestinal metaplasia semantic segmentation with multiple abnormalities using deep learning approach',[me],'https://digital.car.chula.ac.th/chulaetd/5805/']
+];
+const filters=document.querySelector('#years');
+function show(year){
+  for(const b of filters.children) b.setAttribute('aria-pressed',b.textContent===year);
+  document.querySelector('#works').innerHTML=works.filter(w=>year==='All'||String(w[0])===year).map(([y,logo,venue,type,info,title,authors,url])=>
+    `<a class="row" href="${url}"><div class="mark"><img src="assets/${logo}.png" class="${logo}" alt=""><strong>${venue}</strong><small>${info}</small></div>
+    <div><div class="meta">${y} &nbsp; / &nbsp; ${type}</div><h3>${title}</h3><p>${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('');
+}
+for(const year of ['All',...new Set(works.map(w=>String(w[0])))]){
+ const b=document.createElement('button');b.textContent=year;b.onclick=()=>show(year);filters.append(b);
+}
+show('All');
+document.querySelector('#yr').onclick=()=>show('2026');
+document.querySelector('nav a[href="#research"]').onclick=()=>show('All');
