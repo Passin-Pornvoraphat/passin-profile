@@ -22,31 +22,73 @@ const notes = {
   "04.659": "How does AI guidance affect a trainee’s ability to recognize and outline gastric intestinal metaplasia? This preliminary study compares trainees performing both tasks with and without assistance.",
   "5805/": "My master’s thesis explored how to distinguish gastric intestinal metaplasia from other findings, including ulcers and erosions. I adapted a segmentation network for white-light and narrow-band imaging and tuned a separate decision threshold for each mode."
 };
-const filters=document.querySelector('#years');
-const topics = { Weather: ['Red','NVIDIA-GTC'], Language: ['Stack'] };
-function topic([,logo,,,,,authors]) {
-  if (topics.Weather.includes(logo) || authors === weather) return 'Weather';
-  return topics.Language.includes(logo) ? 'Language' : 'Imaging';
+const areas = ['Weather','Weather','Language','Weather','Imaging','Imaging','Imaging','Imaging'];
+const ids = ['aero','jsai','wiml','gtc','kbs','gie','cbm','thesis'];
+const el = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const years = ['All', ...new Set(works.map(w => String(w[0])))];
+let year = years.includes(params.get('year')) ? params.get('year') : 'All';
+el('q').value = params.get('q') || '';
+if (areas.includes(params.get('area'))) el('area').value = params.get('area');
+
+function render() {
+  const area = el('area').value;
+  const query = el('q').value.trim().toLowerCase();
+  const state = new URLSearchParams();
+  if (area) state.set('area', area);
+  if (year !== 'All') state.set('year', year);
+  if (query) state.set('q', el('q').value);
+  history.replaceState(null, '', location.pathname + (state.size ? '?' + state : ''));
+  for (const b of el('years').children) b.setAttribute('aria-pressed', b.textContent === year);
+  const result = [];
+  works.forEach(([y,logo,venue,type,info,title,authors,url], i) => {
+    if (area && area !== areas[i] || year !== 'All' && year !== String(y)) return;
+    const summary = Object.entries(notes).find(([key]) => url.endsWith(key))?.[1] || '';
+    const haystack = [title,venue,info,type,summary,...authors].join(' ').toLowerCase();
+    if (!query.split(/\s+/).every(term => haystack.includes(term))) return;
+    const poster = i === 2 ? '<a href="https://neurips.cc/media/PosterPDFs/NeurIPS%202026/163674.png?t=1795014816.9721787">View poster</a>' : '';
+    const label = ['Journal article','J-GLOBAL','OpenReview','Poster PDF','Journal article','Abstract','PubMed','Thesis'][i];
+    const source = i === 6 ? 'https://pubmed.ncbi.nlm.nih.gov/36738708/' : url;
+    result.push(`<article class="row">
+      <div class="mark"><img src="assets/${logo}.png" class="${logo}" alt=""><strong>${venue}</strong><small>${info}</small></div>
+      <div><div class="meta">${y} · ${type}</div><h3><a href="${url}">${title}</a></h3>
+      <p class="authors">${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p>
+      <p class="summary">${summary}</p>
+      <div class="resources"><a href="${source}">${label}</a>${poster}<button data-id="${i}">Download BibTeX</button></div></div></article>`);
+  });
+  el('count').textContent = result.length + ' of ' + works.length + ' works';
+  el('works').innerHTML = result.join('') || '<p class="empty">No matching work. Try another term or clear the filters.</p>';
 }
-const selection = document.querySelector('#selection');
-const reset = document.querySelector('#reset');
-function show(year, area) {
-  for (const b of filters.children) b.setAttribute('aria-pressed', b.textContent === year);
-  selection.hidden = !area;
-  reset.textContent = area ? area + '  ×' : '';
-  const matches = works.filter(w => area ? topic(w) === area : year === 'All' || String(w[0]) === year);
-  document.querySelector('#works').innerHTML = matches.map(([y,logo,venue,type,info,title,authors,url]) =>
-    `<a class="row" href="${url}"><div class="mark"><img src="assets/${logo}.png" class="${logo}" alt=""><strong>${venue}</strong><small>${info}</small></div>
-    <div><div class="meta">${y} &nbsp; / &nbsp; ${type}</div><h3>${title}</h3><p class="summary">${Object.entries(notes).find(([key])=>url.endsWith(key))?.[1] || ""}</p><p class="authors">${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('');
+
+function downloadCitation(i) {
+  const [year,,venue,,info,title,authors,url] = works[i];
+  const kind = ['article','inproceedings','inproceedings','misc','article','article','article','mastersthesis'][i];
+  const fields = { title:'{'+title+'}', author:authors.join(' and '), year, url };
+  if (kind === 'article') {
+    fields.journal = venue;
+    fields.volume = info.match(/Vol\. (\d+)/)[1];
+    fields.pages = info.split(' ').pop();
+    fields.doi = url.split('doi.org/')[1];
+    if (i === 5) fields.note = 'Conference abstract';
+  } else if (kind === 'inproceedings') {
+    fields.booktitle = i === 2 ? 'Women in Machine Learning Workshop @ NeurIPS 2026' : 'Proceedings of the 40th Annual Conference of the Japanese Society for Artificial Intelligence';
+  } else if (i === 3) fields.howpublished = 'NVIDIA GTC 2026, Poster P81056';
+  else fields.school = venue;
+  const key = authors[0].split(' ').pop().toLowerCase()+year+ids[i];
+  const bib = '@'+kind+'{'+key+',\n  '+Object.entries(fields).map(([k,v])=>k+' = {'+v+'}').join(',\n  ')+'\n}\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([bib],{type:'application/x-bibtex'}));
+  a.download = key + '.bib';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
-for(const year of ['All',...new Set(works.map(w=>String(w[0])))]){
- const b=document.createElement('button');b.textContent=year;b.onclick=()=>show(year);filters.append(b);
+el('works').onclick = e => { if (e.target.matches('button[data-id]')) downloadCitation(Number(e.target.dataset.id)); };
+for (const y of years) {
+  const b = document.createElement('button');
+  b.textContent = y;
+  b.onclick = () => { year = y; render(); };
+  el('years').append(b);
 }
-show('All');
-reset.onclick = () => show('All');
-for (const link of document.querySelectorAll('a[href="#research"]')) {
-  link.onclick = () => {
-    if (link.dataset.area) show(null, link.dataset.area);
-    else show(link.id === 'yr' ? '2026' : 'All');
-  };
-}
+el('q').oninput = el('area').onchange = render;
+el('clear').onclick = () => { year='All'; el('q').value=''; el('area').value=''; render(); };
+render();

@@ -8,9 +8,10 @@
 </head>
 <body id="top">
 <header><nav class="wrap">
-<a class="brand" href="#top"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+<a class="brand" href="index.html"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
 <path d="M2 13Q9 13 15 7T34 5M2 20Q10 20 18 13T34 11M2 27Q12 27 21 19T34 17"/></svg>Passin Pornvoraphat</a>
-<div><a href="#areas">Overview</a><a href="#research">Publications</a><a href="#award">Award</a><a class="github" href="https://github.com/Passin-Pornvoraphat">GitHub ↗</a></div>
+<button class="menu" aria-controls="navlinks" aria-expanded="false">Menu</button>
+<div id="navlinks"><a href="index.html#about">About</a><a href="index.html#areas">Research</a><a href="publications.html">Publications</a><a href="index.html#award">Award</a><a class="github" href="#contact">Contact</a></div>
 </nav></header>
 <main>
 <section class="hero">
@@ -19,41 +20,56 @@
 <p class="tag">PhD Student &nbsp;·&nbsp; Chulalongkorn University</p>
 <h1>Passin<br>Pornvoraphat</h1>
 <p class="bio">I study how machine learning can improve weather forecasts, help doctors interpret endoscopic images, and make search work better in Thai.</p>
-<div class="actions"><a class="primary" href="#research">Explore research <span>↓</span></a><a class="textlink" href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Passin+Pornvoraphat">Google Scholar ↗</a></div>
+<div class="actions"><a class="primary" href="publications.html">Explore research</a><a class="textlink" href="https://scholar.google.com/citations?user=AiKqPosAAAAJ&amp;hl=en">Google Scholar</a></div>
 </div>
 <div class="portrait"><img src="assets/passin.webp" alt="Passin Pornvoraphat" fetchpriority="high" width="1254" height="1254"></div>
 </div></section>
+<section id="about" class="wrap about">
+<div><h2>About me</h2><p class="tag">Bangkok, Thailand</p></div>
+<div><p>I’m a PhD student at Chulalongkorn University and an AI engineer at Synapes in Thailand. I work on a question that comes up across my projects: what happens when the data a model sees changes?</p>
+<p>During my master’s research, I studied how to outline abnormal tissue when a doctor switches between endoscopy imaging modes. In weather forecasting, I look at how prediction errors change between a light shower and a downpour. In Thai search, the change can be as small as a single space.</p>
+<div class="profiles"><a href="https://orcid.org/0000-0003-2263-5288">ORCID</a><a href="https://github.com/Passin-Pornvoraphat">GitHub</a><a href="https://www.linkedin.com/in/passin-pornvoraphat-751230192/">LinkedIn</a></div></div>
+</section>
 <section class="wrap block" id="areas">
 <h2>Research areas</h2>
 <div class="cards">
-<a href="#research" data-area="Weather"><small>Weather forecasting</small>Local forecasts<br>for Thailand<span>↘</span></a>
-<a href="#research" data-area="Imaging"><small>Medical imaging</small>AI for gastric<br>endoscopy<span>↘</span></a>
-<a href="#research" data-area="Language"><small>Language models</small>How spacing shapes<br>Thai search<span>↘</span></a>
+<a href="publications.html?area=Weather"><small>Weather forecasting</small>Local forecasts<br>for Thailand</a>
+<a href="publications.html?area=Imaging"><small>Medical imaging</small>AI for gastric<br>endoscopy</a>
+<a href="publications.html?area=Language"><small>Language models</small>How spacing shapes<br>Thai search</a>
 </div></section>
+<section class="spot"><div class="wrap">
+<div><p class="tag">Featured paper · AERO-Net</p><h2>Correcting rainfall forecasts</h2>
+<p>Light rain and heavy storms pose different forecasting problems. We trained AERO-Net to correct errors in WRF-ROMS predictions, with a separate calibration step for rainfall close to zero.</p>
+<a href="https://doi.org/10.1016/j.eswa.2025.129607">Read the journal article</a></div>
+<figure><figcaption>Correlation with observed rainfall</figcaption>
+<div>WRF-ROMS <b>0.38</b></div><i style="width:38%"></i>
+<div>AERO-Net <b>0.48</b></div><i style="width:48%"></i>
+<small>Correlation coefficient · positive range from 0 to 1</small></figure>
+</div></section>
+<section class="wrap updates"><h2>2026 highlights</h2>
+<a href="https://openreview.net/forum?id=s5lFKLsQzP"><time>December</time><div><b>WiML Workshop at NeurIPS · Sydney</b><p>Arisa Umparat and I explored where extra spaces affect Thai search results.</p></div></a>
+<a href="#award"><time>July</time><div><b>AMD Developer Hackathon · Global competition</b><p>I led ROC-Dragon to first place in the Unicorn Track with a video search system for existing cameras.</p></div></a>
+<a href="https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602260374687168"><time>June</time><div><b>JSAI · Takasaki</b><p>Our conference paper examined rainfall bias correction in a compressed representation of weather data.</p></div></a>
+<a href="https://static.rainfocus.com/nvidia/gtc26/sess/1760773272543001wauV/poster/P81056_1773822834023001D4qO.pdf"><time>March</time><div><b>NVIDIA GTC · San Jose</b><p>Our poster shows how we generate 24-hour forecasts for Thailand on a 3 km grid.</p></div></a>
+</section>
 <section class="annual"><div class="wrap">
-<div><h2>2026 in Research</h2><a class="download textlink" href="assets/2026.png" download="Passin-2026-in-Research.png">Download poster ↓</a></div>
-<div class="metrics"><a href="#research" id="yr"><b>4</b>Research outputs</a>
-<a href="https://api.openalex.org/authors/A5071698745?select=display_name,counts_by_year"><b>23</b>Citations in 2026</a>
+<div><h2>2026 in Research</h2><a class="download textlink" href="assets/2026.png" download="Passin-2026-in-Research.png">Download poster</a></div>
+<div class="metrics"><a href="publications.html?year=2026"><b>4</b>Research outputs</a>
+<a href="https://scholar.google.com/citations?user=AiKqPosAAAAJ&amp;hl=en"><b>23</b>Citations in 2026</a>
 <a href="#award"><b>1</b>Global hackathon win</a></div>
 </div></section>
-<section id="research" class="wrap block">
-<div class="sectionhead"><h2>Publications &amp; posters</h2><div id="years" role="group" aria-label="Filter by year"></div></div>
-<div id="selection" hidden><button id="reset"></button></div>
-<div id="works" aria-live="polite"></div>
-<noscript>Enable JavaScript to see the full list or <a href="assets/2026.png">view the 2026 poster</a>.</noscript>
-</section>
 <section id="award" class="wrap">
-<a href="https://lablab.ai/ai-hackathons/amd-developer-hackathon-act-ii/live?track=3">
+<a href="https://lablab.build/ai-hackathons/amd-developer-hackathon-act-ii/live?track=3">
 <div><img class="amd" src="assets/AMD0.png" alt="AMD">
 <h2>1st place worldwide</h2>
 <h3>AMD Developer Hackathon: ACT II · Unicorn Track</h3>
-<p>Intelligence for Existing CCTV Systems · Team ROC-Dragon</p>
-<p class="story">Our team built a way to search footage from existing security cameras. An investigator can ask what happened, follow an event across cameras, and check the answer against the original clips.</p><p>We ran detection, tracking and visual reasoning on AMD Instinct MI300X GPUs using ROCm.</p><span class="textlink">View competition ↗</span></div>
+<p>Intelligence for Existing CCTV Systems · Team Lead · ROC-Dragon</p>
+<p class="story">Our team built a way to search footage from existing security cameras. An investigator can ask what happened, follow an event across cameras, and check the answer against the original clips.</p><p>We ran detection, tracking and visual reasoning on AMD Instinct MI300X GPUs using ROCm.</p><span class="textlink">View competition</span></div>
 <strong aria-hidden="true">01</strong></a>
 <a class="coverage" href="https://en.thairath.co.th/lifestyle/tech/2959492">Read the team story in Thairath</a>
 </section>
 </main>
 <footer class="wrap"><h2>With thanks to my collaborators</h2>
 <div class="partners"><img src="assets/Chulalongkorn.png" alt="Chulalongkorn University"><img src="assets/HII-user.png" alt="Hydro-Informatics Institute"><img src="assets/Osaka.png" alt="The University of Osaka"><img src="assets/Kansai-University.png" alt="Kansai University"></div>
-<div class="links"><a href="https://scholar.google.com/citations?view_op=search_authors&amp;mauthors=Passin+Pornvoraphat">Google Scholar ↗</a><a href="https://orcid.org/0000-0003-2263-5288">ORCID · 0000-0003-2263-5288 ↗</a><a href="https://github.com/Passin-Pornvoraphat">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
-<script src="research.js"></script></body></html>
+<div class="contact" id="contact"><h2>Get in touch</h2><p>For research collaborations or questions about my work, <a class="textlink" href="https://www.linkedin.com/in/passin-pornvoraphat-751230192/">message me on LinkedIn</a>.</p></div><div class="links"><a href="https://scholar.google.com/citations?user=AiKqPosAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0003-2263-5288">ORCID · 0000-0003-2263-5288</a><a href="https://github.com/Passin-Pornvoraphat">GitHub</a><a href="#top">Back to top ↑</a></div></footer>
+<script src="nav.js"></script></body></html>
