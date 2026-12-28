@@ -12,6 +12,16 @@ const works = [
 [2023,'Elsevier','Computers in Biology and Medicine','Journal article','Vol. 154 · 106582','Real-time gastric intestinal metaplasia diagnosis tailored for bias and noisy-labeled data with multiple endoscopic imaging',[...clinical.slice(0,3),'Phanukorn Sunthornwetchapong',...clinical.slice(4)],'https://doi.org/10.1016/j.compbiomed.2023.106582'],
 [2022,'Chulalongkorn','Chulalongkorn University','Master’s thesis','Computer Engineering','Real-time gastric intestinal metaplasia semantic segmentation with multiple abnormalities using deep learning approach',[me],'https://digital.car.chula.ac.th/chulaetd/5805/']
 ];
+const notes = {
+  "106582": "We studied how inconsistent annotations and changes in imaging mode affect real-time segmentation. On 2,179 images from King Chulalongkorn Memorial Hospital, the model achieved 91% sensitivity and 96% specificity, processing more than 173 frames per second.",
+  "112213": "A useful endoscopy overlay needs to show where abnormal tissue begins and ends. This paper studies how to outline gastric intestinal metaplasia in high-resolution images as the endoscopist switches imaging modes.",
+  "129607": "Rainfall models can miss both light showers and heavy rain. AERO-Net learns to correct WRF-ROMS forecasts, with a separate step for values near zero. Across rainfall intensity groups, it reduced macro-averaged root mean square error by 3.6 mm per day compared with the original forecasts.",
+  "202602260374687168": "Can we correct rainfall forecasts in a compressed representation of the weather? This conference paper explores how a model can learn systematic errors in WRF–ROMS precipitation estimates in that smaller space.",
+  "s5lFKLsQzP": "In Thai, spaces can mark phrase boundaries, and writers may place them differently. We examine whether moving a space changes which documents a search model retrieves, and whether the position of that space matters.",
+  "D4qO.pdf": "Our poster covers two tasks for Thailand. One model turns coarse global forecasts into local estimates on a 3 × 3 km grid. The other predicts the next 24 hours at that resolution in seconds on a single NVIDIA A100 GPU.",
+  "04.659": "How does AI guidance affect a trainee’s ability to recognize and outline gastric intestinal metaplasia? This preliminary study compares trainees performing both tasks with and without assistance.",
+  "5805/": "My master’s thesis explored how to distinguish gastric intestinal metaplasia from other findings, including ulcers and erosions. I adapted a segmentation network for white-light and narrow-band imaging and tuned a separate decision threshold for each mode."
+};
 const filters=document.querySelector('#years');
 const topics = { Weather: ['Red','NVIDIA-GTC'], Language: ['Stack'] };
 function topic([,logo,,,,,authors]) {
@@ -27,7 +37,7 @@ function show(year, area) {
   const matches = works.filter(w => area ? topic(w) === area : year === 'All' || String(w[0]) === year);
   document.querySelector('#works').innerHTML = matches.map(([y,logo,venue,type,info,title,authors,url]) =>
     `<a class="row" href="${url}"><div class="mark"><img src="assets/${logo}.png" class="${logo}" alt=""><strong>${venue}</strong><small>${info}</small></div>
-    <div><div class="meta">${y} &nbsp; / &nbsp; ${type}</div><h3>${title}</h3><p>${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('');
+    <div><div class="meta">${y} &nbsp; / &nbsp; ${type}</div><h3>${title}</h3><p class="summary">${Object.entries(notes).find(([key])=>url.endsWith(key))?.[1] || ""}</p><p class="authors">${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('');
 }
 for(const year of ['All',...new Set(works.map(w=>String(w[0])))]){
  const b=document.createElement('button');b.textContent=year;b.onclick=()=>show(year);filters.append(b);

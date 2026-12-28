@@ -113,3 +113,13 @@ h3{font-size:20px;margin:6px 0 9px}
  footer.wrap{margin-top:45px}footer h2{font-size:21px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cards a:before{transition:none}}
+.hero:before{mask-image:radial-gradient(ellipse 22% 64% at calc(50% + min(24.64vw,314px)) 57%,transparent 46%,black 89%)}
+@media(max-width:960px){.hero:before{mask-image:radial-gradient(ellipse 25% 58% at 78% 63%,transparent 50%,black 95%)}}
+@media(max-width:720px){.hero:before{mask-image:radial-gradient(ellipse 43% 32% at 50% 73%,transparent 51%,black 100%)}}
+.row .summary{font-size:17px;line-height:1.52;color:#41444a;margin:14px 0}
+.row .authors{font-size:14px}
+#award div{max-width:62%}
+#award .story{margin:18px 0 12px;color:#fff;font-size:17px}
+#award .coverage{display:inline-block;padding:14px 0;color:var(--blue);background:none;font-size:15px}
+@media(max-width:960px){#award div{max-width:100%}#award strong{opacity:.1}}
+@media(max-width:720px){.row .summary{font-size:16px}}
