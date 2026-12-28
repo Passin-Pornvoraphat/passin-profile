@@ -13,9 +13,19 @@ const works = [
 [2022,'Chulalongkorn','Chulalongkorn University','Master’s thesis','Computer Engineering','Real-time gastric intestinal metaplasia semantic segmentation with multiple abnormalities using deep learning approach',[me],'https://digital.car.chula.ac.th/chulaetd/5805/']
 ];
 const filters=document.querySelector('#years');
-function show(year){
-  for(const b of filters.children) b.setAttribute('aria-pressed',b.textContent===year);
-  document.querySelector('#works').innerHTML=works.filter(w=>year==='All'||String(w[0])===year).map(([y,logo,venue,type,info,title,authors,url])=>
+const topics = { Weather: ['Red','NVIDIA-GTC'], Language: ['Stack'] };
+function topic([,logo,,,,,authors]) {
+  if (topics.Weather.includes(logo) || authors === weather) return 'Weather';
+  return topics.Language.includes(logo) ? 'Language' : 'Imaging';
+}
+const selection = document.querySelector('#selection');
+const reset = document.querySelector('#reset');
+function show(year, area) {
+  for (const b of filters.children) b.setAttribute('aria-pressed', b.textContent === year);
+  selection.hidden = !area;
+  reset.textContent = area ? area + '  ×' : '';
+  const matches = works.filter(w => area ? topic(w) === area : year === 'All' || String(w[0]) === year);
+  document.querySelector('#works').innerHTML = matches.map(([y,logo,venue,type,info,title,authors,url]) =>
     `<a class="row" href="${url}"><div class="mark"><img src="assets/${logo}.png" class="${logo}" alt=""><strong>${venue}</strong><small>${info}</small></div>
     <div><div class="meta">${y} &nbsp; / &nbsp; ${type}</div><h3>${title}</h3><p>${authors.join(', ').replace(me,'<strong>'+me+'</strong>')}</p></div><span class="arrow" aria-hidden="true">↗</span></a>`).join('');
 }
@@ -23,5 +33,10 @@ for(const year of ['All',...new Set(works.map(w=>String(w[0])))]){
  const b=document.createElement('button');b.textContent=year;b.onclick=()=>show(year);filters.append(b);
 }
 show('All');
-document.querySelector('#yr').onclick=()=>show('2026');
-document.querySelector('nav a[href="#research"]').onclick=()=>show('All');
+reset.onclick = () => show('All');
+for (const link of document.querySelectorAll('a[href="#research"]')) {
+  link.onclick = () => {
+    if (link.dataset.area) show(null, link.dataset.area);
+    else show(link.id === 'yr' ? '2026' : 'All');
+  };
+}
