@@ -37,7 +37,7 @@ h2{font-size:clamp(36px,4vw,54px);letter-spacing:-.055em;line-height:1.08;font-w
 .cards a:nth-child(2){--art:url('assets/vision.svg')}
 .cards a:last-child{--art:url('assets/language.svg')}
 .cards small{display:block;font-size:15px;letter-spacing:-.015em;margin-bottom:13px}
-.cards span{position:absolute;bottom:21px;right:21px;border-radius:50%;background:#fffe;color:#12121a;width:40px;text-align:center;font:23px/40px Arial}
+.cards strong{display:block;font-weight:inherit;text-wrap:balance}
 .annual{background:#f5f5f7;padding:48px 0}
 .annual h2{font-size:clamp(26px,3vw,38px);margin-bottom:8px}
 .metrics{width:57%;text-align:center;gap:16px;color:var(--gray);font-size:15px}
@@ -103,8 +103,8 @@ h3{font-size:20px;margin:6px 0 9px}
  .actions{justify-content:center;gap:16px;margin-top:23px;font-size:clamp(12px,3.5vw,15px)}
  .primary{padding:11px 15px;gap:8px}
  .portrait{position:relative;right:auto;width:min(110%,440px);margin:-12% 0 0;left:50%;transform:translateX(-50%)}
- .block{padding:45px 0}.cards{grid-template-columns:1fr;margin-top:22px;gap:16px}
- .cards a{padding:24px;min-height:248px;font-size:27px}.cards a:before{background-position:center 65%}
+ .block{padding:32px 0}
+
  .annual{padding:32px 0}.annual .wrap{display:block;text-align:center}.metrics{width:100%;align-items:start;gap:8px;margin-top:20px;font-size:12px;line-height:1.3}
  .metrics a{flex:1;text-wrap:balance}.metrics b{font-size:32px;margin-bottom:4px}
  .sectionhead{margin-bottom:22px}h2{font-size:clamp(28px,7.6vw,36px)}
@@ -169,7 +169,7 @@ figure small{display:block;color:#c0d0e8;margin-top:28px}
 @media(max-width:850px){
 .menu{display:block;background:#f2f3f7;flex:none;padding:9px 14px;font-size:14px}
 #navlinks{display:none}
-.menu[aria-expanded=true]+#navlinks{display:grid;gap:0;position:absolute;top:100%;left:0;width:100%;background:white;box-shadow:0 20px 25px #0001;padding:8px 6% 18px}
+.menu[aria-expanded=true]+#navlinks{display:grid;gap:0;flex-basis:100%;background:white;padding:6px 0 12px}
 #navlinks a{display:block;background:none;color:inherit;font-size:17px;padding:10px 0}
 .about,.spot .wrap{grid-template-columns:1fr;gap:22px;padding-block:44px}
 .about p,.spot p{font-size:17px}
@@ -180,4 +180,37 @@ figure small{display:block;color:#c0d0e8;margin-top:28px}
 .updates b{font-size:19px}
 .archive{padding-top:36px}
 .controls select{width:100%}
+}
+
+
+/* Phone and tablet navigation expands in the page flow. */
+@media (max-width:850px){
+  html{scroll-padding-top:0}
+  header{position:relative;background:white;backdrop-filter:none;-webkit-backdrop-filter:none}
+  nav{height:auto;min-height:58px;flex-wrap:wrap;padding:7px 0}
+  .menu{min-height:44px}
+  .about{gap:15px;padding:32px 0 18px}
+  .about>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;flex-wrap:wrap}
+  .about .tag{margin:0;font-size:14px;color:var(--gray)}
+  .about p{font-size:16px;line-height:1.55;margin-bottom:12px;letter-spacing:-.01em}
+  .profiles{gap:0 22px}
+  .profiles a{display:inline-flex;align-items:center;min-height:44px}
+  #areas{padding:28px 0 30px}
+  #areas h2,.about h2{font-size:clamp(26px,7vw,34px);letter-spacing:-.045em}
+  .cards{grid-template-columns:1fr;margin-top:6px;gap:0}
+  .cards a{display:grid;grid-template-columns:clamp(68px,20vw,100px) 1fr;align-items:center;column-gap:16px;row-gap:4px;min-height:0;padding:16px 0;border-radius:0;background:white;color:var(--ink);font-size:clamp(18px,4.85vw,23px);line-height:1.17;letter-spacing:-.03em}
+  .cards a+a{border-top:1px solid #e5e5ea}
+  .cards a:before{position:static;grid-area:1/1/3/2;z-index:auto;width:100%;aspect-ratio:1;background:var(--art) center bottom/cover;border-radius:18px}
+  .cards small{font-size:14px;line-height:1.3;color:var(--gray);margin:0;font-weight:500;align-self:end}
+  .cards strong{align-self:start;text-wrap:pretty}
+  .cards a:hover strong{color:var(--blue)}
+  .cards a:hover:before{transform:none}
+  .cards a:active{opacity:.72}
+  .spot .wrap,.updates{padding-block:34px}
+  #award,footer.wrap{margin-top:38px}
+}
+@media (max-width:360px){
+  .about>div:first-child{flex-direction:column}
+  .profiles{gap:0 16px}
+  .cards a{column-gap:12px}
 }
